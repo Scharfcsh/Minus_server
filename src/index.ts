@@ -30,6 +30,7 @@ const server = Bun.serve<WSData>({
 
     // Upgrade WebSocket connections
     if (url.pathname === "/ws") {
+      console.log("WebSocket connection attempt:", url.searchParams.toString());
       const roomId = url.searchParams.get("roomId");
       const playerId = url.searchParams.get("playerId");
 
